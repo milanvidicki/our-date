@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Date ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+}
+
+.container{
+    width:90%;
+    max-width:650px;
+    padding:40px;
+    text-align:center;
+    border-radius:30px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    color:white;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.subtitle{
+    font-size:1.2rem;
+    margin-bottom:25px;
+}
+
+#timer{
+    font-size:2rem;
+    margin:20px 0;
+    font-weight:bold;
+}
+
+.buttons{
+    position:relative;
+    height:120px;
+    margin-top:30px;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:20px;
+    font-size:22px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    position:absolute;
+    background:#777;
+    color:white;
+    left:55%;
+}
+
+.form-container{
+    display:none;
+    margin-top:30px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:none;
+    border-radius:15px;
+    font-size:16px;
+}
+
+.submitBtn{
+    margin-top:20px;
+    background:#ff4d6d;
+    color:white;
+}
+
+.result{
+    display:none;
+    margin-top:25px;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.2);
+}
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    font-size:20px;
+    animation:floatUp linear infinite;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Would you go on a date with me? ❤️</h1>
+
+    <p class="subtitle">
+        Since I want this date to be special for you,
+        I think you should choose everything 😊
+    </p>
+
+    <h2>⏳ Countdown to our date</h2>
+    <div id="timer"></div>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 😅</button>
+    </div>
+
+    <div class="form-container" id="formContainer">
+
+        <h2>Perfect! Let's plan our date ❤️</h2>
+
+        <input type="text"
+        id="place"
+        placeholder="Where would you like to go? 📍">
+
+        <input type="time" id="time">
+
+        <select id="activity">
+            <option value="">What do you want to do?</option>
+            <option>Dinner 🍝</option>
+            <option>Coffee ☕</option>
+            <option>Walk 🌇</option>
+            <option>Movie 🎬</option>
+            <option>Ice cream 🍦</option>
+            <option>Surprise me 🎁</option>
+        </select>
+
+        <textarea
+        id="message"
+        rows="4"
+        placeholder="Anything else you want to add? 💌">
+        </textarea>
+
+        <button class="submitBtn" onclick="finishDate()">
+            Plan Our Date ❤️
+        </button>
+
+    </div>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+// OVDE MENJAŠ DATUM DEJTA
+
+
+setInterval(function(){
+
+    const now = new Date().getTime();
+    const distance = date - now;
+
+    const days = Math.floor(distance/(1000*60*60*24));
+    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((distance%(1000*60))/1000);
+
+    document.getElementById("timer").innerHTML =
+    `${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
+
+},1000);
+
+
+// YES dugme
+document.getElementById("yesBtn").onclick = function(){
+
+    document.getElementById("formContainer").style.display = "block";
+
+    document.getElementById("yesBtn").style.display = "none";
+    document.getElementById("noBtn").style.display = "none";
+}
+
+
+// NO dugme koje beži
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",function(){
+
+    const x = Math.random()*(window.innerWidth-150);
+    const y = Math.random()*(window.innerHeight-100);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+
+// završetak forme
+function finishDate(){
+
+    let place = document.getElementById("place").value;
+    let time = document.getElementById("time").value;
+    let activity = document.getElementById("activity").value;
+    let message = document.getElementById("message").value;
+
+    document.getElementById("result").style.display="block";
+
+    document.getElementById("result").innerHTML =
+    `
+    <h2>Our date is officially booked ❤️</h2>
+    <br>
+    <p><b>📍 Place:</b> ${place}</p>
+    <p><b>🕒 Time:</b> ${time}</p>
+    <p><b>✨ Activity:</b> ${activity}</p>
+    <p><b>💌 Message:</b> ${message}</p>
+    <br>
+    <h3>I can't wait to see you 😊❤️</h3>
+    `;
+}
+
+
+// animirana srca
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*25 + 15) + "px";
+    heart.style.animationDuration = (Math.random()*5 + 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,250);
+
+</script>
+
+</body>
+</html>
